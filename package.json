@@ -1,0 +1,20 @@
+{
+  "name": "tubes2-adalah-pokoknya",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "src/frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n WEB,API -c cyan,magenta --kill-others-on-fail \"npm:dev:web\" \"npm:dev:api\"",
+    "dev:web": "npm run dev --workspace src/frontend",
+    "dev:api": "cd src/backend && go run .",
+    "build": "npm run build --workspace src/frontend"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
